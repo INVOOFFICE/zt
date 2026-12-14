@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Zeyttun, démonstration de boutique d'huile d'olive premium inspirée du Maroc et de la Méditerranée.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#730D20">
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <title data-i18n="pageTitle">Zeyttun — La nature à l'état pur</title>
+  <link rel="preload" href="./assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+</head>
+<body>
+  <a class="skip" href="#main-content" data-i18n="skipToContent">Aller au contenu</a>
+  <div class="topbar"><span class="topbar__mark" aria-hidden="true"></span><span data-i18n="topbar">L’univers Zeyttun · Boutique de démonstration</span></div>
+  <header class="nav" id="siteNav">
+    <a class="nav__logo" href="#hero" data-i18n-aria="logoAria" aria-label="Retour à l’accueil Zeyttun">
+      <img src="./assets/images/logo.png" alt="Zeyttun" width="420" height="480">
+    </a>
+    <nav class="nav__links" id="navLinks" aria-label="Navigation principale">
+      <a href="#hero" data-i18n="navHome">Accueil</a>
+      <a href="#collection" data-i18n="navShop">Boutique</a>
+      <a href="#story" data-i18n="navStory">Notre histoire</a>
+      <a href="#journal" data-i18n="navJournal">Journal</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
+    </nav>
+    <div class="nav__controls">
+      <label class="visually-hidden" for="langSelect" data-i18n="langLabel">Langue</label>
+      <select class="nav__select nav__select--lang" id="langSelect" data-i18n-aria="langLabel" aria-label="Language">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+        <option value="ar">AR</option>
+      </select>
+      <label class="visually-hidden" for="currencySelect" data-i18n="currencyLabel">Devise</label>
+      <select class="nav__select nav__select--currency" id="currencySelect" data-i18n-aria="currencyLabel" aria-label="Currency">
+        <option value="MAD">MAD (DH)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="USD">USD ($ US)</option>
+      </select>
+      <button class="iconbtn" id="openDrawerBtn" type="button" data-i18n-aria="cartOpen" aria-label="Ouvrir le panier">
+        <svg class="bag-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5h14l1 11H4l1-11Z"/><path d="M9 9V6.5a3 3 0 0 1 6 0V9"/></svg>
+        <span class="iconbtn__count" id="cartCount">0</span>
+      </button>
+      <button class="iconbtn iconbtn--menu" id="mobileMenuBtn" type="button" data-i18n-aria="menuOpen" aria-label="Menu" aria-expanded="false">
+        <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="menu-icon__top" d="M5 9h14"/><path class="menu-icon__bottom" d="M5 15h14"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="hero">
+      <div class="hero__copy">
+        <h1 class="hero__title" data-i18n="heroTitle">La nature à l’état pur.</h1>
+        <p class="hero__eyebrow" data-i18n="heroEyebrow">L’univers Zeyttun · Maroc</p>
+        <p class="hero__subtitle" data-i18n="heroSubtitle">Le goût des choses authentiques. Retrouvez le plaisir de l’huile d’olive à chaque table.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#collection"><span data-i18n="heroCta">Découvrir nos huiles</span><svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost" href="#story"><span data-i18n="heroLink">Notre histoire</span><svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="hero__media">
+        <img src="./assets/images/hero.webp" alt="Bouteille d’huile d’olive Zeyttun" data-i18n-alt="heroAlt" width="1600" height="900" fetchpriority="high">
+        <span class="hero__media-tag" data-i18n="heroTag">01 / L’art de savourer</span>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="trust-strip__item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v10h-11z"/><path d="M13.5 10h3.5l3 3v3.5h-6.5"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg>
+        <span data-i18n="trustDelivery">Livraison au Maroc*</span>
+      </div>
+      <div class="trust-strip__item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+        <span data-i18n="trustPayment">Paiement à la livraison</span>
+      </div>
+      <div class="trust-strip__item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><path d="M4 13h3v6H5.5A1.5 1.5 0 0 1 4 17.5V13Z"/><path d="M20 13h-3v6h1.5a1.5 1.5 0 0 0 1.5-1.5V13Z"/><path d="M17 19a4 4 0 0 1-4 3h-1"/></svg>
+        <span data-i18n="trustSupport">Service client</span>
+      </div>
+    </div>
+    <p class="trust-note" data-i18n="trustNote">*Conditions à confirmer avec le client.</p>
+
+    <section class="section section--collection" id="collection">
+      <div class="section__head section__head--collection reveal">
+        <div class="collection-intro">
+          <p class="collection-intro__eyebrow" data-i18n="collectionEyebrow">Prix de démonstration</p>
+          <h2 class="section__title collection-intro__title" data-i18n="collectionTitle">Notre collection</h2>
+          <p class="section__lead collection-intro__lead" data-i18n="collectionLead">Des formats pensés pour chaque moment.</p>
+        </div>
+        <div class="filters" role="group" data-i18n-aria="filtersLabel" aria-label="Filtres produits">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">Tout</button>
+          <button class="chip" type="button" data-filter="oil" aria-pressed="false" data-i18n="filterOil">Les huiles</button>
+          <button class="chip" type="button" data-filter="duo" aria-pressed="false" data-i18n="filterDuo">Les duos</button>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="visual-feature reveal" aria-labelledby="visualHeading">
+      <div class="visual-feature__copy">
+        <p class="section__eyebrow" data-i18n="visualEyebrow">ZEYTTUN / COLLECTION</p>
+        <h2 id="visualHeading" data-i18n="visualTitle">Le beau dans les choses simples.</h2>
+        <p data-i18n="visualText">Une identité inspirée des couleurs de la Méditerranée.</p>
+        <a class="btn btn--outline" href="#collection" data-i18n="visualCta">Découvrir la collection</a>
+      </div>
+      <div class="visual-feature__images">
+        <img src="./assets/images/collection.webp" alt="Proposition visuelle de trois bouteilles Zeyttun" data-i18n-alt="visualCollectionAlt" loading="lazy" width="1600" height="900">
+        <img src="./assets/images/portrait.webp" alt="Bouteille Zeyttun" data-i18n-alt="visualPortraitAlt" loading="lazy" width="1122" height="1402">
+        <img src="./assets/images/table.webp" alt="Composition de table avec huile d’olive Zeyttun" data-i18n-alt="visualCollectionAlt" loading="lazy" width="1448" height="1086">
+      </div>
+    </section>
+
+    <section class="story-band" id="story">
+      <div class="story-band__media">
+        <img src="./assets/images/grove.webp" alt="Oliveraie méditerranéenne" data-i18n-alt="storyAlt" loading="lazy" width="1600" height="900">
+        <span data-i18n="storyCaption">Univers inspiré du Maroc</span>
+      </div>
+      <div class="story-band__content reveal">
+        <p class="section__eyebrow" data-i18n="storyEyebrow">02 / Inspiration méditerranéenne</p>
+        <h2 data-i18n="storyTitle">De l’olivier à votre table.</h2>
+        <p data-i18n="storyText">Une table partagée, un filet d’huile d’olive.</p>
+        <a class="btn btn--primary" href="#collection" data-i18n="storyCta">Voir la boutique</a>
+      </div>
+    </section>
+
+    <section class="section" id="gift">
+      <div class="gift reveal">
+        <div class="gift__content">
+          <p class="section__eyebrow" data-i18n="giftEyebrow">03 / Le plaisir d’offrir</p>
+          <h2 data-i18n="giftTitle">Deux formats. Une belle attention.</h2>
+          <p data-i18n="giftText">Découvrez notre duo 250 ml et 500 ml.</p>
+          <button class="btn btn--primary" type="button" data-detail="duo-discovery"><span data-i18n="giftCta">Découvrir le duo</span><span class="arrow" aria-hidden="true">→</span></button>
+        </div>
+        <div class="gift__media">
+          <img src="./assets/images/gift.webp" alt="Coffret cadeau Zeyttun" data-i18n-alt="giftAlt" loading="lazy" width="1448" height="1086">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="journal">
+      <div class="section__head reveal">
+        <div>
+          <p class="section__eyebrow" data-i18n="journalEyebrow">ZEYTTUN / EDITORIAL</p>
+          <h2 class="section__title" data-i18n="journalTitle">Journal gastronomique</h2>
+          <p class="section__lead" data-i18n="journalLead">Des idées simples pour savourer au quotidien.</p>
+        </div>
+      </div>
+      <div class="journal-grid reveal" id="journalGrid"></div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="section__head reveal">
+        <div>
+          <p class="section__eyebrow" data-i18n="faqEyebrow">Assistance</p>
+          <h2 class="section__title" data-i18n="faqTitle">Questions fréquentes</h2>
+        </div>
+      </div>
+      <div class="faq-list reveal" id="faqList"></div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">Zeyttun</div>
+        <p style="color:#e8d6cc;max-width:40ch;line-height:1.8" data-i18n="footerTagline">Le goût des choses authentiques.</p>
+        <p style="color:#d9c8be;margin-top:16px" data-i18n="footerLocation">Tanger, Maroc</p>
+      </div>
+      <div>
+        <h3 class="footer__heading" data-i18n="footerDiscover">Découvrir</h3>
+        <ul class="footer__links">
+          <li><a href="#collection" data-i18n="navShop">Boutique</a></li>
+          <li><a href="#story" data-i18n="navStory">Notre histoire</a></li>
+          <li><a href="#journal" data-i18n="navJournal">Journal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer__heading" data-i18n="footerService">Service</h3>
+        <ul class="footer__links">
+          <li><a href="#contact" data-i18n="footerContact">Nous contacter</a></li>
+          <li><a href="#faq" data-i18n="footerFaq">FAQ</a></li>
+          <li><a href="#faq" data-i18n="footerReturns">Livraison & conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__fine" data-i18n="footerFine">© Zeyttun · Démonstration</p>
+  </footer>
+
+  <button class="floating-wa" id="waFloat" type="button" data-wa data-i18n-aria="whatsappAria" aria-label="Contacter sur WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L4 20.3l1.1-3.8A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9 8c-1.7-1.8-2.5 1.1-.9 3.5s4.5 4.3 6.3 3.5 1.7-1.6.4-2.2l-1.4-.6-1.1 1c-1.3-.6-2.3-1.5-2.9-2.9l.8-1Z"/></svg>
+  </button>
+
+  <div class="overlay" id="overlay" aria-hidden="true"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true" inert>
+    <div class="drawer__head">
+      <h2 id="drawerTitle" data-i18n="cartTitle">Votre panier</h2>
+      <button class="iconbtn" id="closeDrawerBtn" type="button" data-i18n-aria="cartClose" aria-label="Fermer le panier">×</button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot">
+      <div class="drawer__total-row"><span data-i18n="cartSubtotal">Sous-total</span><span id="cartSubtotal">—</span></div>
+      <div class="drawer__total-row"><span data-i18n="cartShipping">Livraison estimée</span><span id="cartShipping">—</span></div>
+      <div class="drawer__total-row drawer__total-row--grand"><span data-i18n="cartTotal">Total</span><span id="cartTotal">—</span></div>
+      <button class="btn btn--primary" id="checkoutBtn" type="button" style="width:100%;margin-top:20px" data-i18n="cartCheckout">Commander</button>
+      <p class="drawer__note" data-i18n="cartNote">Montants indicatifs en devise étrangère.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="dialog" id="infoDialog" aria-labelledby="dialogTitle">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <h2 id="dialogTitle"></h2>
+        <button class="dialog__close" id="dialogCloseBtn" type="button" data-i18n-aria="close" aria-label="Fermer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div id="dialogBody"></div>
+    </div>
+  </dialog>
+
+  <script>
+    window.__ZEYTTUN_WA__ = '';
+  </script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
