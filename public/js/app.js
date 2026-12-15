@@ -12,6 +12,7 @@ let filter = 'all';
 let toastTimer = null;
 let lastFocusBeforeDrawer = null;
 let navTargets = [];
+let heroVideoApi = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -63,6 +64,7 @@ function applyI18n() {
     const key = el.getAttribute('data-i18n-alt');
     if (key && translations[key]) el.alt = t(key);
   });
+  heroVideoApi?.syncLabels();
 }
 
 function setLang(next) {
@@ -435,6 +437,81 @@ function bindEvents() {
   }, { passive: true });
 }
 
+
+function initHeroVideo() {
+  const media = document.querySelector('.hero__media');
+  const video = media?.querySelector('[data-hero-video]');
+  const toggle = media?.querySelector('[data-hero-toggle]');
+  if (!media || !video || !toggle) return null;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  video.autoplay = !reduceMotion;
+  if (reduceMotion) pauseVideoStatic();
+  let inView = true;
+  let pageVisible = !document.hidden;
+  let userPaused = reduceMotion;
+  let failed = false;
+
+  function pauseVideoStatic() { if (!video.paused) { try { video.pause(); } catch {} } }
+  function syncLabels() {
+    const paused = !!video.paused || userPaused;
+    toggle.setAttribute('aria-pressed', String(paused));
+    toggle.setAttribute('aria-label', paused ? t('heroPlayLabel') : t('heroPauseLabel'));
+  }
+  function pauseVideo() { if (!video.paused) { try { video.pause(); } catch {} } media.classList.add('is-paused'); syncLabels(); }
+  function playVideo() {
+    if (failed || !inView || !pageVisible || userPaused || reduceMotion) return;
+    const p = video.play();
+    if (p && typeof p.then === 'function') {
+      p.then(() => media.classList.remove('is-paused')).catch(() => {
+        failed = true;
+        media.classList.add('is-failed');
+        video.removeAttribute('src');
+        video.load();
+        syncLabels();
+      });
+    } else {
+      media.classList.remove('is-paused');
+    }
+  }
+
+  toggle.addEventListener('click', () => {
+    userPaused = !userPaused;
+    if (userPaused) pauseVideo();
+    else playVideo();
+    syncLabels();
+  });
+  video.addEventListener('play', () => { media.classList.remove('is-paused'); if (!userPaused) syncLabels(); });
+  video.addEventListener('pause', () => { media.classList.add('is-paused'); syncLabels(); });
+  video.addEventListener('error', () => { failed = true; media.classList.add('is-failed'); video.removeAttribute('src'); video.load(); syncLabels(); });
+
+  document.addEventListener('visibilitychange', () => {
+    pageVisible = !document.hidden;
+    if (!pageVisible) pauseVideo();
+    else playVideo();
+  });
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.target !== media) return;
+        inView = entry.isIntersecting;
+        if (!inView) pauseVideo();
+        else playVideo();
+      });
+    }, { threshold: 0.25 });
+    io.observe(media);
+  }
+
+  if (!reduceMotion) {
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(() => playVideo(), { timeout: 1000 });
+    } else {
+      window.setTimeout(playVideo, 120);
+    }
+  }
+  syncLabels();
+  return { syncLabels };
+}
 async function init() {
   try {
     applyPublicConfig(await fetchConfig());
@@ -473,6 +550,7 @@ async function init() {
   bindEvents();
   collectNavTargets();
   updateActiveNav();
+  heroVideoApi = initHeroVideo();
   initAnimations();
   const waBtn = $('waFloat');
   if (waBtn && !window.__ZEYTTUN_WA__) waBtn.classList.add('is-hidden');

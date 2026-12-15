@@ -23,7 +23,9 @@
   },
   heroCta: { fr: "Découvrir nos huiles", en: "Discover our oils", ar: "اكتشفوا زيوتنا" },
   heroLink: { fr: "Notre histoire", en: "Our story", ar: "قصتنا" },
-  heroTag: { fr: "01 / L’art de savourer", en: "01 / The art of tasting", ar: "01 / فن التذوق" },
+  heroPauseLabel: { fr: "Mettre la vidéo en pause", en: "Pause video", ar: "إيقاف الفيديو مؤقتًا" },
+  heroPlayLabel: { fr: "Lire la vidéo", en: "Play video", ar: "تشغيل الفيديو" },
+  heroVideoAria: { fr: "Fabrication traditionnelle de l'huile d'olive", en: "Traditional olive oil making", ar: "صناعة زيت الزيتون بالطريقة التقليدية" },
   heroAlt: {
     fr: "Bouteille d’huile d’olive Zeyttun, olives et architecture méditerranéenne",
     en: "Zeyttun olive oil bottle, olives and Mediterranean architecture",

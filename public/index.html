@@ -63,9 +63,15 @@
           <a class="btn btn--ghost" href="#story"><span data-i18n="heroLink">Notre histoire</span><svg class="btn__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         </div>
       </div>
-      <div class="hero__media">
-        <img src="./assets/images/hero.webp" alt="Bouteille d’huile d’olive Zeyttun" data-i18n-alt="heroAlt" width="1600" height="900" fetchpriority="high">
-        <span class="hero__media-tag" data-i18n="heroTag">01 / L’art de savourer</span>
+      <div class="hero__media" id="heroMedia">
+        <video class="hero__video" data-hero-video autoplay loop muted playsinline preload="none" poster="./assets/images/hero.webp" aria-label="Fabrication traditionnelle de l'huile d'olive" data-i18n-aria="heroVideoAria">
+          <source src="./assets/video/hero-press.mp4" type="video/mp4">
+          <img class="hero__fallback" src="./assets/images/hero.webp" alt="Bouteille d'huile d'olive Zeyttun" data-i18n-alt="heroAlt" width="1600" height="900" fetchpriority="high" decoding="async">
+        </video>
+        <button type="button" class="hero__toggle" data-hero-toggle aria-pressed="false" aria-label="Mettre la vidéo en pause" data-i18n-aria="heroPauseLabel">
+          <svg class="hero__toggle-icon hero__toggle-icon--pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6v12M16 6v12"/></svg>
+          <svg class="hero__toggle-icon hero__toggle-icon--play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 6 10 6-10 6Z"/></svg>
+        </button>
       </div>
     </section>
 
